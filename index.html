@@ -8,22 +8,19 @@
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --espresso-950: #120c09;
-      --espresso-900: #1c130e;
-      --espresso-800: #2a1d15;
+      --espresso-950: #110b08;
+      --espresso-900: #1b120d;
+      --espresso-800: #291b13;
       --brass: #d4a359;
-      --brass-bright: #f3ce88;
-      --brass-border: rgba(212, 163, 89, 0.35);
-      --parchment: #faf3e6;
-      --parchment-alt: #f2e4ce;
+      --brass-bright: #f5d18c;
+      --parchment: #fbf4e8;
       --terracotta: #c85a32;
-      --terracotta-glow: rgba(200, 90, 50, 0.45);
-      --teal-deep: #1d6f72;
-      --teal-bright: #349ea2;
-      --teal-glow: rgba(52, 158, 162, 0.45);
+      --terracotta-light: #eb7e56;
+      --teal-deep: #1b6d70;
+      --teal-bright: #36a3a7;
     }
 
     * {
@@ -35,9 +32,9 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background:
-        radial-gradient(circle at 15% 12%, rgba(200, 90, 50, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 88%, rgba(29, 111, 114, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 50% 50%, #211610 0%, #100a07 100%);
+        radial-gradient(circle at 14% 12%, rgba(200, 90, 50, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 86% 88%, rgba(27, 109, 112, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #221610 0%, #0e0906 100%);
       color: #f8f3eb;
       min-height: 100dvh;
       margin: 0;
@@ -49,35 +46,34 @@
     .font-display {
       font-family: 'Playfair Display', serif;
     }
-    .font-editorial {
-      font-family: 'Cormorant Garamond', serif;
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
     }
 
-    /* Warm Lounge Ambient Grain */
     .lounge-ambient {
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(1.5px 1.5px at 18% 22%, rgba(243, 206, 136, 0.25), transparent),
+        radial-gradient(1.5px 1.5px at 18% 22%, rgba(245, 209, 140, 0.25), transparent),
         radial-gradient(1px 1px at 74% 31%, rgba(255, 255, 255, 0.18), transparent),
         radial-gradient(1.5px 1.5px at 82% 76%, rgba(212, 163, 89, 0.22), transparent);
       z-index: 0;
     }
 
-    /* Board Frame & 8x5 Winding Grid */
+    /* 8x5 Serpentine 40-Tile Board Shell */
     .board-shell {
-      width: min(95vw, 60vh, 560px);
-      height: calc(min(95vw, 60vh, 560px) * 0.72);
-      min-height: 300px;
+      width: min(95vw, 58vh, 570px);
+      height: calc(min(95vw, 58vh, 570px) * 0.72);
+      min-height: 310px;
       position: relative;
-      background: linear-gradient(145deg, #2b1d14, #170f0a);
+      background: linear-gradient(145deg, #2d1e15, #160e09);
       border-radius: 22px;
       padding: 10px;
       box-shadow:
         0 25px 60px -12px rgba(0, 0, 0, 0.85),
         0 0 0 1.5px var(--brass),
-        0 0 30px rgba(212, 163, 89, 0.14);
+        0 0 32px rgba(212, 163, 89, 0.16);
       z-index: 10;
     }
 
@@ -88,10 +84,10 @@
       gap: 4px;
       width: 100%;
       height: 100%;
-      background: #1a110b;
+      background: #170f0a;
       border-radius: 14px;
       padding: 6px;
-      border: 1px solid rgba(212, 163, 89, 0.25);
+      border: 1px solid rgba(212, 163, 89, 0.28);
       position: relative;
     }
 
@@ -99,36 +95,35 @@
       position: relative;
       border-radius: 10px;
       background: var(--parchment);
-      color: #2c1e16;
+      color: #2b1d15;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       padding: 3px 4px;
       border: 1px solid rgba(120, 82, 48, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 4px rgba(0, 0, 0, 0.35);
-      transition: transform 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(0, 0, 0, 0.35);
       overflow: hidden;
     }
 
     .tile-num {
       font-size: clamp(9px, 1.5vw, 11px);
       font-weight: 800;
-      opacity: 0.65;
+      opacity: 0.72;
       align-self: flex-start;
       line-height: 1;
     }
 
     .tile-icon {
-      font-size: clamp(13px, 2.3vw, 18px);
+      font-size: clamp(13px, 2.2vw, 17px);
       line-height: 1;
     }
 
     .tile-label {
-      font-size: clamp(7px, 1.1vw, 8.5px);
+      font-size: clamp(6.5px, 1.05vw, 8.5px);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       text-align: center;
       line-height: 1.05;
       max-width: 100%;
@@ -137,36 +132,40 @@
       text-overflow: ellipsis;
     }
 
-    /* Special Tile Variants */
+    /* Special Tile Palettes */
     .tile-start {
-      background: linear-gradient(135deg, #f3ce88, #d4a359);
-      color: #1c130e;
+      background: linear-gradient(135deg, #f5d18c, #d4a359);
+      color: #1b120d;
       border-color: #926728;
     }
     .tile-goal {
       background: linear-gradient(135deg, #fde68a, #d97706);
-      color: #1c130e;
+      color: #1b120d;
       border: 1.5px solid #fef3c7;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
+    }
+    .tile-milestone {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-color: #b45309;
     }
     .tile-banter {
-      background: linear-gradient(135deg, #fffbeb, #fde68a);
-      border-color: #d97706;
+      background: linear-gradient(135deg, #ccfbf1, #99f6e4);
+      border-color: #0f766e;
     }
     .tile-karma {
-      background: linear-gradient(135deg, #fae8ff, #e9d5ff);
-      border-color: #9333ea;
+      background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+      border-color: #be123c;
     }
     .tile-bridge {
-      background: linear-gradient(135deg, #ccfbf1, #99f6e4);
-      border-color: #0d9488;
+      background: linear-gradient(135deg, #fef08a, #facc15);
+      border-color: #a16207;
     }
     .tile-detour {
-      background: linear-gradient(135deg, #ffe4e6, #fecdd3);
-      border-color: #e11d48;
+      background: linear-gradient(135deg, #fed7aa, #fdba74);
+      border-color: #c2410c;
     }
 
-    /* SVG Connectors Layer (Winding Path & Shortcut Bridges) */
+    /* SVG Connectors Layer */
     .board-svg-layer {
       position: absolute;
       inset: 16px;
@@ -176,7 +175,7 @@
       z-index: 15;
     }
 
-    /* Tokens Overlay Layer */
+    /* Pawns Overlay */
     .tokens-overlay {
       position: absolute;
       inset: 16px;
@@ -186,8 +185,8 @@
 
     .player-piece {
       position: absolute;
-      width: clamp(26px, 4.4vw, 34px);
-      height: clamp(26px, 4.4vw, 34px);
+      width: clamp(28px, 4.5vw, 36px);
+      height: clamp(28px, 4.5vw, 36px);
       border-radius: 50%;
       transform: translate(-50%, -50%);
       transition: left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -195,18 +194,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(13px, 2.2vw, 17px);
-      border: 2.5px solid #f3ce88;
+      font-size: clamp(14px, 2.3vw, 18px);
+      border: 2.5px solid #f5d18c;
       box-shadow:
-        0 6px 12px rgba(0, 0, 0, 0.6),
-        inset 0 2px 4px rgba(255, 255, 255, 0.55);
+        0 6px 14px rgba(0, 0, 0, 0.65),
+        inset 0 2px 4px rgba(255, 255, 255, 0.6);
     }
 
     .piece-p1 {
-      background: radial-gradient(circle at 30% 25%, #ea7c54, #c85a32 70%, #8a3618);
+      background: radial-gradient(circle at 30% 25%, #eb7e56, #c85a32 70%, #8a3618);
     }
     .piece-p2 {
-      background: radial-gradient(circle at 30% 25%, #46b5b9, #1d6f72 70%, #104648);
+      background: radial-gradient(circle at 30% 25%, #46b5b9, #1b6d70 70%, #0f4446);
     }
 
     .piece-active-ring::after {
@@ -214,21 +213,42 @@
       position: absolute;
       inset: -6px;
       border-radius: 50%;
-      border: 2px solid #f3ce88;
+      border: 2px solid #f5d18c;
       animation: pulseRing 1.4s infinite ease-out;
     }
 
     @keyframes pulseRing {
       0% { transform: scale(0.9); opacity: 0.95; }
-      100% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.48); opacity: 0; }
     }
 
-    /* 3D Brass & Ivory Dice */
+    /* ===================================================================
+       ROCK-SOLID 3D DICE ARCHITECTURE
+       Outer #diceTumbleWrap handles 3D spin animation without conflicting
+       with inner #diceCube face orientation transform!
+       =================================================================== */
     .dice-scene {
-      width: 56px;
-      height: 56px;
-      perspective: 400px;
+      width: 58px;
+      height: 58px;
+      perspective: 460px;
       cursor: pointer;
+    }
+
+    .dice-tumble-wrap {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .dice-tumble-wrap.tumbling {
+      animation: diceTumbleSpin 0.42s linear infinite;
+    }
+
+    @keyframes diceTumbleSpin {
+      0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.06); }
+      33%  { transform: rotateX(210deg) rotateY(140deg) rotateZ(75deg) scale(1.14); }
+      66%  { transform: rotateX(320deg) rotateY(280deg) rotateZ(150deg) scale(1.10); }
+      100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg) scale(1.06); }
     }
 
     .dice-cube {
@@ -236,36 +256,27 @@
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .dice-cube.rolling {
-      animation: diceRollAnim 0.45s linear infinite;
-    }
-
-    @keyframes diceRollAnim {
-      0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-      50% { transform: rotateX(200deg) rotateY(210deg) rotateZ(90deg); }
-      100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .dice-face {
       position: absolute;
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       background: linear-gradient(145deg, #fffdf9, #f3e4cc);
       border: 2px solid #b8873d;
-      border-radius: 12px;
+      border-radius: 13px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       padding: 8px;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.95), inset 0 -3px 5px rgba(72, 46, 20, 0.22);
+      backface-visibility: hidden;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.95), inset 0 -3px 5px rgba(72, 46, 20, 0.24);
     }
 
     .pip {
-      width: 9px;
-      height: 9px;
+      width: 9.5px;
+      height: 9.5px;
       border-radius: 50%;
       background: #2c1e16;
       align-self: center;
@@ -273,32 +284,32 @@
     }
     .pip-brass {
       background: #c85a32;
-      width: 12px;
-      height: 12px;
-      box-shadow: 0 0 4px rgba(200, 90, 50, 0.5);
+      width: 12.5px;
+      height: 12.5px;
+      box-shadow: 0 0 5px rgba(200, 90, 50, 0.55);
     }
 
-    .face-1 { transform: rotateY(0deg) translateZ(28px); }
-    .face-6 { transform: rotateY(180deg) translateZ(28px); }
-    .face-2 { transform: rotateY(90deg) translateZ(28px); }
-    .face-5 { transform: rotateY(-90deg) translateZ(28px); }
-    .face-3 { transform: rotateX(90deg) translateZ(28px); }
-    .face-4 { transform: rotateX(-90deg) translateZ(28px); }
+    .face-1 { transform: rotateY(0deg) translateZ(29px); }
+    .face-6 { transform: rotateY(180deg) translateZ(29px); }
+    .face-2 { transform: rotateY(90deg) translateZ(29px); }
+    .face-5 { transform: rotateY(-90deg) translateZ(29px); }
+    .face-3 { transform: rotateX(90deg) translateZ(29px); }
+    .face-4 { transform: rotateX(-90deg) translateZ(29px); }
 
     .dice-ready-glow {
       animation: warmGlow 1.3s infinite ease-in-out;
     }
 
     @keyframes warmGlow {
-      0%, 100% { filter: drop-shadow(0 0 4px rgba(243, 206, 136, 0.35)); transform: scale(1); }
-      50% { filter: drop-shadow(0 0 15px rgba(243, 206, 136, 0.9)); transform: scale(1.06); }
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 209, 140, 0.35)); }
+      50% { filter: drop-shadow(0 0 15px rgba(245, 209, 140, 0.95)); }
     }
 
     .log-scroll::-webkit-scrollbar {
       width: 4px;
     }
     .log-scroll::-webkit-scrollbar-thumb {
-      background: rgba(212, 163, 89, 0.35);
+      background: rgba(212, 163, 89, 0.38);
       border-radius: 999px;
     }
 
@@ -317,13 +328,13 @@
   <!-- Top Header -->
   <header class="relative z-20 w-full max-w-5xl mx-auto px-4 pt-3 pb-1 flex items-center justify-between">
     <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f3ce88] via-[#c85a32] to-[#1d6f72] p-0.5 shadow-lg">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f5d18c] via-[#c85a32] to-[#1b6d70] p-0.5 shadow-lg">
         <div class="w-full h-full bg-[#18100c] rounded-[10px] flex items-center justify-center text-lg">
           ☕
         </div>
       </div>
       <div>
-        <h1 class="font-display text-lg sm:text-2xl font-bold tracking-tight text-[#f3ce88] leading-none">
+        <h1 class="font-display text-lg sm:text-2xl font-bold tracking-tight text-[#f5d18c] leading-none">
           Chai &amp; Crossroads
         </h1>
         <p class="text-[11px] text-amber-100/65 font-medium tracking-wider uppercase mt-0.5">
@@ -333,7 +344,7 @@
     </div>
 
     <div class="flex items-center gap-2">
-      <!-- Online Room Badge -->
+      <!-- Online Room Pill -->
       <button id="btn-room-pill" title="Click to Copy Room Code" class="hidden px-2.5 py-1.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 border border-teal-400/40 text-xs font-bold items-center gap-1.5 transition active:scale-95">
         <span id="net-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span id="room-code-label">CHAI-0000</span>
@@ -342,13 +353,13 @@
         </svg>
       </button>
 
-      <button id="btn-how-to-play" title="House Rules" class="p-2.5 rounded-xl bg-[#241811]/90 hover:bg-[#322218] text-[#f3ce88] border border-amber-500/30 transition active:scale-95">
+      <button id="btn-how-to-play" title="Quick Rules" class="p-2.5 rounded-xl bg-[#241811]/90 hover:bg-[#322218] text-[#f5d18c] border border-amber-500/30 transition active:scale-95">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </button>
 
-      <button id="btn-audio-toggle" title="Toggle Lounge Audio" class="p-2.5 rounded-xl bg-[#241811]/90 hover:bg-[#322218] text-[#f3ce88] border border-amber-500/30 transition active:scale-95">
+      <button id="btn-audio-toggle" title="Toggle Lounge Audio" class="p-2.5 rounded-xl bg-[#241811]/90 hover:bg-[#322218] text-[#f5d18c] border border-amber-500/30 transition active:scale-95">
         <svg id="audio-on-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
         </svg>
@@ -357,7 +368,7 @@
         </svg>
       </button>
 
-      <button id="btn-new-session" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-[#f3ce88] text-xs sm:text-sm font-semibold border border-amber-500/35 transition active:scale-95">
+      <button id="btn-new-session" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-[#f5d18c] text-xs sm:text-sm font-semibold border border-amber-500/35 transition active:scale-95">
         New Table
       </button>
     </div>
@@ -370,12 +381,12 @@
     <div class="flex flex-col items-center gap-2.5 w-full lg:w-auto">
 
       <!-- Player Scorecards & Zen Token Bars -->
-      <div class="w-full max-w-[560px] grid grid-cols-2 gap-2.5">
+      <div class="w-full max-w-[570px] grid grid-cols-2 gap-2.5">
         <!-- Player 1 Card (Terracotta) -->
         <div id="p1-card" class="rounded-2xl bg-[#221711]/95 backdrop-blur border-2 border-[#c85a32] p-2.5 transition-all shadow-lg">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <div id="p1-avatar-badge" class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ea7c54] to-[#a8431f] flex items-center justify-center text-white text-lg shadow shrink-0">
+              <div id="p1-avatar-badge" class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#eb7e56] to-[#a8431f] flex items-center justify-center text-white text-lg shadow shrink-0">
                 🧭
               </div>
               <div class="min-w-0">
@@ -391,11 +402,8 @@
             </span>
           </div>
           <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-white/10">
-            <span class="text-[10px] uppercase tracking-wider text-stone-400">Zen Tokens</span>
-            <div class="flex items-center gap-1.5" id="p1-zen-dots">
-              <span class="px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-[10px] font-bold text-amber-200">🪷 Zen</span>
-              <span class="px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-[10px] font-bold text-amber-200">🪷 Zen</span>
-            </div>
+            <span class="text-[10px] uppercase tracking-wider text-stone-400">Zen (Max 3)</span>
+            <div class="flex items-center gap-1" id="p1-zen-dots"></div>
           </div>
         </div>
 
@@ -403,7 +411,7 @@
         <div id="p2-card" class="rounded-2xl bg-[#221711]/75 backdrop-blur border-2 border-transparent p-2.5 transition-all opacity-80">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <div id="p2-avatar-badge" class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#349ea2] to-[#155658] flex items-center justify-center text-white text-lg shadow shrink-0">
+              <div id="p2-avatar-badge" class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#36a3a7] to-[#155658] flex items-center justify-center text-white text-lg shadow shrink-0">
                 ☕
               </div>
               <div class="min-w-0">
@@ -414,16 +422,13 @@
                 <p id="p2-persona-text" class="text-[11px] text-teal-200/80 truncate">Filter Coffee Purist</p>
               </div>
             </div>
-            <span id="p2-turn-tag" class="hidden text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#349ea2] text-stone-950 shrink-0">
+            <span id="p2-turn-tag" class="hidden text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#36a3a7] text-stone-950 shrink-0">
               Turn
             </span>
           </div>
           <div class="flex items-center justify-between mt-2 pt-1.5 border-t border-white/10">
-            <span class="text-[10px] uppercase tracking-wider text-stone-400">Zen Tokens</span>
-            <div class="flex items-center gap-1.5" id="p2-zen-dots">
-              <span class="px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-[10px] font-bold text-amber-200">🪷 Zen</span>
-              <span class="px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-[10px] font-bold text-amber-200">🪷 Zen</span>
-            </div>
+            <span class="text-[10px] uppercase tracking-wider text-stone-400">Zen (Max 3)</span>
+            <div class="flex items-center gap-1" id="p2-zen-dots"></div>
           </div>
         </div>
       </div>
@@ -431,26 +436,28 @@
       <!-- 40-Tile Winding Life Circuit Board -->
       <div class="board-shell">
         <div id="circuit-grid" class="circuit-grid"></div>
-        <!-- Golden Shortcut Bridges & Winding Connectors SVG -->
         <svg id="board-svg-layer" class="board-svg-layer" viewBox="0 0 800 500" preserveAspectRatio="none"></svg>
-        <!-- Player Pieces Overlay -->
         <div id="tokens-overlay" class="tokens-overlay"></div>
       </div>
 
-      <!-- Dice & Zen Reroll Control Bar -->
-      <div class="w-full max-w-[560px] bg-[#221711]/95 backdrop-blur-md border border-amber-500/35 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 shadow-xl">
+      <!-- Dice & Zen Reroll Control Console -->
+      <div class="w-full max-w-[570px] bg-[#221711]/95 backdrop-blur-md border border-amber-500/35 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 shadow-xl">
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <span id="active-dot" class="w-3 h-3 rounded-full bg-[#c85a32]"></span>
-            <h2 id="status-headline" class="font-display font-bold text-sm sm:text-base text-[#f3ce88] truncate">
+            <h2 id="status-headline" class="font-display font-bold text-sm sm:text-base text-[#f5d18c] truncate">
               Rohan's Turn
             </h2>
+            <span id="last-roll-badge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-[#f5d18c] border border-amber-400/40">
+              Dice: 1
+            </span>
           </div>
           <p id="status-detail" class="text-xs sm:text-sm text-stone-300 mt-0.5 leading-snug">
-            Roll the brass dice to start your 40+ evening journey.
+            Click the 3D dice or Roll Dice to start your 40+ evening journey.
           </p>
-          <!-- Strategic Zen Reroll Button (Appears right after a roll if player has Zen Tokens) -->
-          <div id="zen-reroll-bar" class="hidden mt-2 flex items-center gap-2">
+
+          <!-- Optional Zen Token Reroll Prompt (for 1 or 2) -->
+          <div id="zen-reroll-bar" class="hidden mt-2 flex flex-wrap items-center gap-2">
             <button id="btn-spend-zen-reroll" type="button"
               class="px-3 py-1 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-amber-200 text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
               <span>🪷 Spend 1 Zen Token to Reroll</span>
@@ -462,51 +469,60 @@
           </div>
         </div>
 
-        <button id="btn-roll-dice" aria-label="Roll Dice" class="p-2 rounded-2xl bg-[#140d09] border border-amber-500/40 hover:border-amber-300 transition active:scale-95 focus:outline-none shrink-0">
-          <div class="dice-scene" id="dice-scene">
-            <div class="dice-cube" id="dice-cube">
-              <div class="dice-face face-1">
-                <span></span><span></span><span></span>
-                <span></span><span class="pip pip-brass"></span><span></span>
-                <span></span><span></span><span></span>
-              </div>
-              <div class="dice-face face-2">
-                <span class="pip"></span><span></span><span></span>
-                <span></span><span></span><span></span>
-                <span></span><span></span><span class="pip"></span>
-              </div>
-              <div class="dice-face face-3">
-                <span class="pip"></span><span></span><span></span>
-                <span></span><span class="pip"></span><span></span>
-                <span></span><span></span><span class="pip"></span>
-              </div>
-              <div class="dice-face face-4">
-                <span class="pip"></span><span></span><span class="pip"></span>
-                <span></span><span></span><span></span>
-                <span class="pip"></span><span></span><span class="pip"></span>
-              </div>
-              <div class="dice-face face-5">
-                <span class="pip"></span><span></span><span class="pip"></span>
-                <span></span><span class="pip"></span><span></span>
-                <span class="pip"></span><span></span><span class="pip"></span>
-              </div>
-              <div class="dice-face face-6">
-                <span class="pip"></span><span></span><span class="pip"></span>
-                <span class="pip"></span><span></span><span class="pip"></span>
-                <span class="pip"></span><span></span><span class="pip"></span>
+        <!-- 3D Dice + Explicit Roll Dice Button -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div id="diceClickTarget" role="button" tabindex="0" aria-label="3D Dice" class="p-1.5 rounded-2xl bg-[#140d09] border border-amber-500/40 hover:border-amber-300 transition active:scale-95">
+            <div class="dice-scene" id="dice-scene">
+              <div class="dice-tumble-wrap" id="diceTumbleWrap">
+                <div class="dice-cube" id="diceCube">
+                  <div class="dice-face face-1">
+                    <span></span><span></span><span></span>
+                    <span></span><span class="pip pip-brass"></span><span></span>
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="dice-face face-2">
+                    <span class="pip"></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span class="pip"></span>
+                  </div>
+                  <div class="dice-face face-3">
+                    <span class="pip"></span><span></span><span></span>
+                    <span></span><span class="pip"></span><span></span>
+                    <span></span><span></span><span class="pip"></span>
+                  </div>
+                  <div class="dice-face face-4">
+                    <span class="pip"></span><span></span><span class="pip"></span>
+                    <span></span><span></span><span></span>
+                    <span class="pip"></span><span></span><span class="pip"></span>
+                  </div>
+                  <div class="dice-face face-5">
+                    <span class="pip"></span><span></span><span class="pip"></span>
+                    <span></span><span class="pip"></span><span></span>
+                    <span class="pip"></span><span></span><span class="pip"></span>
+                  </div>
+                  <div class="dice-face face-6">
+                    <span class="pip"></span><span></span><span class="pip"></span>
+                    <span class="pip"></span><span></span><span class="pip"></span>
+                    <span class="pip"></span><span></span><span class="pip"></span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </button>
+
+          <button id="btn-roll-dice" type="button"
+            class="px-3.5 py-3 rounded-2xl bg-gradient-to-b from-[#f5d18c] to-[#d4a359] hover:brightness-110 disabled:opacity-45 disabled:cursor-not-allowed text-stone-950 font-extrabold text-xs sm:text-sm shadow-lg transition active:scale-95">
+            Roll Dice
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Right/Bottom Sidebar: Tile Legend & Evening Log -->
-    <aside class="w-full max-w-[560px] lg:w-80 flex flex-col gap-2.5">
-      <!-- Tile Key -->
+    <!-- Right/Bottom Sidebar: Crossroads Key & Live Activity Chronicle -->
+    <aside class="w-full max-w-[570px] lg:w-80 flex flex-col gap-2.5">
       <div class="bg-[#221711]/90 backdrop-blur border border-amber-500/25 rounded-2xl p-3">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[#f3ce88]">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[#f5d18c]">
             Crossroads Key
           </h3>
           <span id="mode-pill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-500/30">
@@ -515,27 +531,26 @@
         </div>
         <div class="grid grid-cols-2 gap-1.5 text-xs text-stone-200">
           <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5">
-            <span>☕</span><span>Chai &amp; Banter</span>
-          </div>
-          <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5">
-            <span>🎲</span><span>Plot Twist / Karma</span>
-          </div>
-          <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5">
             <span>🌉</span><span>Shortcut Bridge</span>
           </div>
           <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5">
             <span>🌀</span><span>Overthinking Loop</span>
           </div>
+          <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5">
+            <span>☕</span><span>Chai &amp; Banter</span>
+          </div>
+          <div class="flex items-center gap-2 bg-white/5 rounded-xl px-2.5 py-1.5">
+            <span>✦</span><span>Plot Twist / Karma</span>
+          </div>
         </div>
       </div>
 
-      <!-- Evening Chronicle Feed -->
-      <div class="bg-[#221711]/90 backdrop-blur border border-amber-500/25 rounded-2xl p-3 flex-1 flex flex-col min-h-[155px] max-h-[250px] lg:max-h-[345px]">
+      <div class="bg-[#221711]/90 backdrop-blur border border-amber-500/25 rounded-2xl p-3 flex-1 flex flex-col min-h-[160px] max-h-[250px] lg:max-h-[355px]">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[#f3ce88]">
-            Evening Lounge Log
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-[#f5d18c]">
+            Live Activity Chronicle
           </h3>
-          <span class="text-[10px] text-stone-400">Live Chronicle</span>
+          <span class="text-[10px] text-stone-400">Evening Log</span>
         </div>
         <div id="evening-log" class="log-scroll flex-1 overflow-y-auto space-y-2 pr-1 text-xs text-stone-200">
           <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-100">
@@ -546,16 +561,16 @@
     </aside>
   </main>
 
-  <!-- Start / Lobby Modal (Pass & Play OR Online PeerJS Room) -->
+  <!-- Setup / Lobby Modal -->
   <div id="lobby-modal" class="fixed inset-0 z-50 bg-[#0b0705]/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-[#1e140e] border border-amber-500/40 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl my-auto">
       <div class="text-center mb-4">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-[#f3ce88] via-[#c85a32] to-[#1d6f72] p-0.5 mb-2 shadow-lg">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-[#f5d18c] via-[#c85a32] to-[#1b6d70] p-0.5 mb-2 shadow-lg">
           <div class="w-full h-full bg-[#1e140e] rounded-[14px] flex items-center justify-center text-2xl">
             ☕
           </div>
         </div>
-        <h2 class="font-display text-2xl font-bold text-[#f3ce88]">Chai &amp; Crossroads</h2>
+        <h2 class="font-display text-2xl font-bold text-[#f5d18c]">Chai &amp; Crossroads</h2>
         <p class="text-xs sm:text-sm text-stone-300 mt-1">
           A witty, strictly platonic board game for two 40+ companions navigating life, wisdom &amp; unbothered peace.
         </p>
@@ -563,7 +578,7 @@
 
       <!-- Mode Switcher Tabs -->
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#120b08] border border-amber-500/25 mb-4">
-        <button type="button" id="tab-local" class="py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#f3ce88] to-[#d4a359] text-stone-950 shadow transition">
+        <button type="button" id="tab-local" class="py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#f5d18c] to-[#d4a359] text-stone-950 shadow transition">
           📱 Same Device
         </button>
         <button type="button" id="tab-host" class="py-2 px-2 rounded-xl text-xs font-bold text-stone-300 hover:text-white transition">
@@ -576,7 +591,6 @@
 
       <!-- PANEL 1: SAME DEVICE (PASS & PLAY) -->
       <div id="panel-local" class="space-y-3.5">
-        <!-- Player 1 -->
         <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#361c12]/70 to-[#24150e] border border-[#c85a32]/50">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-orange-300">Player 1 • Terracotta</span>
@@ -594,17 +608,16 @@
                 class="w-full px-3 py-2 rounded-xl bg-[#120b08] border border-[#c85a32]/40 text-white text-sm font-semibold focus:outline-none focus:border-amber-400">
                 <option value="traveler">🧭 The Solo Traveler</option>
                 <option value="overthinker">🌙 The Midnight Overthinker</option>
-                <option value="coffee">☕ The Filter Coffee Purist</option>
+                <option value="coffee">☕ Filter Coffee Purist</option>
                 <option value="rebel">🌿 The Peaceful Rebel</option>
-                <option value="philosopher">📚 The Accidental Philosopher</option>
+                <option value="philosopher">📚 Accidental Philosopher</option>
                 <option value="chef">🍳 The Weekend Chef</option>
               </select>
             </div>
           </div>
         </div>
 
-        <!-- Player 2 -->
-        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#122e30]/70 to-[#181f20] border border-[#349ea2]/50">
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#122e30]/70 to-[#181f20] border border-[#36a3a7]/50">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Player 2 • Deep Teal</span>
             <span class="text-[11px] text-stone-400">2 Zen Tokens</span>
@@ -613,16 +626,16 @@
             <div>
               <label class="block text-[11px] text-stone-300 mb-1">Name</label>
               <input id="local-p2-name" type="text" maxlength="16" value="Ananya" placeholder="Enter name..."
-                class="w-full px-3 py-2 rounded-xl bg-[#120b08] border border-[#349ea2]/40 text-white text-sm font-semibold focus:outline-none focus:border-teal-300" />
+                class="w-full px-3 py-2 rounded-xl bg-[#120b08] border border-[#36a3a7]/40 text-white text-sm font-semibold focus:outline-none focus:border-teal-300" />
             </div>
             <div>
               <label class="block text-[11px] text-stone-300 mb-1">40+ Archetype</label>
               <select id="local-p2-persona"
-                class="w-full px-3 py-2 rounded-xl bg-[#120b08] border border-[#349ea2]/40 text-white text-sm font-semibold focus:outline-none focus:border-teal-300">
-                <option value="coffee">☕ The Filter Coffee Purist</option>
+                class="w-full px-3 py-2 rounded-xl bg-[#120b08] border border-[#36a3a7]/40 text-white text-sm font-semibold focus:outline-none focus:border-teal-300">
+                <option value="coffee">☕ Filter Coffee Purist</option>
                 <option value="rebel">🌿 The Peaceful Rebel</option>
                 <option value="traveler">🧭 The Solo Traveler</option>
-                <option value="philosopher">📚 The Accidental Philosopher</option>
+                <option value="philosopher">📚 Accidental Philosopher</option>
                 <option value="overthinker">🌙 The Midnight Overthinker</option>
                 <option value="chef">🍳 The Weekend Chef</option>
               </select>
@@ -631,7 +644,7 @@
         </div>
 
         <button id="btn-start-local"
-          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#f3ce88] via-[#d4a359] to-[#c88a36] hover:brightness-110 text-stone-950 font-extrabold text-base shadow-lg transition active:scale-[0.98]">
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#f5d18c] via-[#d4a359] to-[#c88a36] hover:brightness-110 text-stone-950 font-extrabold text-base shadow-lg transition active:scale-[0.98]">
           Start Pass &amp; Play ☕
         </button>
       </div>
@@ -654,9 +667,9 @@
                 class="w-full px-3 py-2 rounded-xl bg-[#120b08] border border-[#c85a32]/40 text-white text-sm font-semibold focus:outline-none focus:border-amber-400">
                 <option value="traveler">🧭 The Solo Traveler</option>
                 <option value="overthinker">🌙 The Midnight Overthinker</option>
-                <option value="coffee">☕ The Filter Coffee Purist</option>
+                <option value="coffee">☕ Filter Coffee Purist</option>
                 <option value="rebel">🌿 The Peaceful Rebel</option>
-                <option value="philosopher">📚 The Accidental Philosopher</option>
+                <option value="philosopher">📚 Accidental Philosopher</option>
                 <option value="chef">🍳 The Weekend Chef</option>
               </select>
             </div>
@@ -664,12 +677,12 @@
         </div>
 
         <div id="host-code-card" class="hidden p-4 rounded-2xl bg-[#120b08] border border-amber-400/50 text-center space-y-2">
-          <p class="text-[11px] uppercase tracking-widest text-[#f3ce88] font-bold">Share This Room Code With Your Friend</p>
+          <p class="text-[11px] uppercase tracking-widest text-[#f5d18c] font-bold">Share This Room Code With Your Friend</p>
           <div class="flex items-center justify-center gap-2">
             <span id="host-code-display" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-widest text-white px-4 py-1.5 rounded-xl bg-white/5 border border-white/15">
               CHAI-4829
             </span>
-            <button type="button" id="btn-copy-room" class="px-3.5 py-2.5 rounded-xl bg-[#f3ce88] hover:bg-amber-300 text-stone-950 font-extrabold text-xs transition active:scale-95">
+            <button type="button" id="btn-copy-room" class="px-3.5 py-2.5 rounded-xl bg-[#f5d18c] hover:bg-amber-300 text-stone-950 font-extrabold text-xs transition active:scale-95">
               Copy
             </button>
           </div>
@@ -680,14 +693,14 @@
         </div>
 
         <button type="button" id="btn-create-room"
-          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#f3ce88] to-[#d4a359] hover:brightness-110 text-stone-950 font-extrabold text-base shadow-lg transition active:scale-[0.98]">
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#f5d18c] to-[#d4a359] hover:brightness-110 text-stone-950 font-extrabold text-base shadow-lg transition active:scale-[0.98]">
           Generate Room Code ✨
         </button>
       </div>
 
       <!-- PANEL 3: JOIN ONLINE ROOM (GUEST) -->
       <div id="panel-join" class="hidden space-y-3.5">
-        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#122e30]/70 to-[#181f20] border border-[#349ea2]/50 space-y-2.5">
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#122e30]/70 to-[#181f20] border border-[#36a3a7]/50 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Your Profile • Guest (Deep Teal)</span>
           </div>
@@ -695,23 +708,23 @@
             <div>
               <label class="block text-[11px] text-stone-300 mb-1">Your Name</label>
               <input id="guest-name" type="text" maxlength="16" value="Ananya"
-                class="w-full px-3 py-2 rounded-xl bg-[#120b08] border border-[#349ea2]/40 text-white text-sm font-semibold focus:outline-none focus:border-teal-300" />
+                class="w-full px-3 py-2 rounded-xl bg-[#120b08] border border-[#36a3a7]/40 text-white text-sm font-semibold focus:outline-none focus:border-teal-300" />
             </div>
             <div>
               <label class="block text-[11px] text-stone-300 mb-1">Your 40+ Archetype</label>
               <select id="guest-persona"
-                class="w-full px-3 py-2 rounded-xl bg-[#120b08] border border-[#349ea2]/40 text-white text-sm font-semibold focus:outline-none focus:border-teal-300">
-                <option value="coffee">☕ The Filter Coffee Purist</option>
+                class="w-full px-3 py-2 rounded-xl bg-[#120b08] border border-[#36a3a7]/40 text-white text-sm font-semibold focus:outline-none focus:border-teal-300">
+                <option value="coffee">☕ Filter Coffee Purist</option>
                 <option value="rebel">🌿 The Peaceful Rebel</option>
                 <option value="traveler">🧭 The Solo Traveler</option>
-                <option value="philosopher">📚 The Accidental Philosopher</option>
+                <option value="philosopher">📚 Accidental Philosopher</option>
                 <option value="overthinker">🌙 The Midnight Overthinker</option>
                 <option value="chef">🍳 The Weekend Chef</option>
               </select>
             </div>
           </div>
           <div class="pt-1">
-            <label class="block text-[11px] text-[#f3ce88] font-bold mb-1">Enter Friend's Room Code</label>
+            <label class="block text-[11px] text-[#f5d18c] font-bold mb-1">Enter Friend's Room Code</label>
             <input id="guest-code-input" type="text" maxlength="12" placeholder="e.g. CHAI-4829"
               class="w-full px-3.5 py-2.5 rounded-xl bg-[#120b08] border border-amber-400/50 text-white font-mono text-lg uppercase tracking-widest text-center font-bold focus:outline-none focus:border-amber-300" />
           </div>
@@ -720,92 +733,87 @@
         <p id="guest-status-text" class="hidden text-center text-xs font-semibold text-teal-300"></p>
 
         <button type="button" id="btn-join-room"
-          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#349ea2] to-[#1d6f72] hover:brightness-110 text-white font-extrabold text-base shadow-lg transition active:scale-[0.98]">
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#36a3a7] to-[#1b6d70] hover:brightness-110 text-white font-extrabold text-base shadow-lg transition active:scale-[0.98]">
           Join Lounge Table 🚀
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Interactive Event Card Modal (Chai & Banter / Plot Twist / Shortcut Bridge / Detour) -->
+  <!-- Interactive Event Card Modal -->
   <div id="event-modal" class="hidden fixed inset-0 z-50 bg-[#0b0705]/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-gradient-to-b from-[#2b1d14] to-[#18100c] border-2 border-[#d4a359] rounded-3xl max-w-md w-full p-6 shadow-2xl">
       <div class="text-center">
-        <span id="modal-badge" class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400/20 text-[#f3ce88] border border-amber-400/40 mb-2.5">
+        <span id="modal-badge" class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400/20 text-[#f5d18c] border border-amber-400/40 mb-2.5">
           Chai &amp; Banter
         </span>
         <div id="modal-icon" class="text-5xl my-2">☕</div>
-        <h3 id="modal-title" class="font-display text-xl font-bold text-[#f3ce88]">
-          Overrated Adulting Rules
+        <h3 id="modal-title" class="font-display text-xl font-bold text-[#f5d18c]">
+          Chai &amp; Banter Prompt
         </h3>
-        <p id="modal-body" class="text-sm text-stone-200 mt-2.5 leading-relaxed">
-          What is one "standard adult milestone" people over 40 are expected to care about that you happily ignore?
-        </p>
+        <p id="modal-body" class="text-sm text-stone-200 mt-2.5 leading-relaxed"></p>
 
-        <!-- Interactive Choice / Poll / Zen Shield Buttons -->
         <div id="modal-interactive-area" class="mt-4 space-y-2 text-left"></div>
         <p id="modal-feedback" class="hidden mt-3 text-xs font-bold text-amber-300 text-center"></p>
       </div>
 
       <button id="btn-modal-done" type="button"
-        class="w-full mt-5 py-3 rounded-2xl bg-gradient-to-r from-[#f3ce88] to-[#d4a359] hover:brightness-110 text-stone-950 font-extrabold text-sm shadow-lg transition active:scale-95">
-        Share &amp; Continue
+        class="w-full mt-5 py-3 rounded-2xl bg-gradient-to-r from-[#f5d18c] to-[#d4a359] hover:brightness-110 text-stone-950 font-extrabold text-sm shadow-lg transition active:scale-95">
+        Cheers &amp; Continue
       </button>
     </div>
   </div>
 
-  <!-- House Rules Modal -->
+  <!-- Quick Rules Modal -->
   <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-[#0b0705]/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-[#1e140e] border border-amber-500/40 rounded-3xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="font-display text-lg font-bold text-[#f3ce88]">Lounge House Rules</h2>
+        <h2 class="font-display text-lg font-bold text-[#f5d18c]">Quick Rules &amp; How to Win</h2>
         <button id="btn-close-rules" class="p-1.5 rounded-lg bg-white/10 text-stone-300 hover:text-white">✕</button>
       </div>
-      <ul class="space-y-2.5 text-xs sm:text-sm text-stone-200 leading-relaxed">
+      <ul class="space-y-2 text-xs sm:text-sm text-stone-200 leading-relaxed">
         <li class="flex gap-2">
-          <span class="text-[#f3ce88] font-bold">1.</span>
-          <span>Race from <strong>Tile 1 (Fresh Perspective)</strong> to <strong>Tile 40 (Peak Peace of Mind)</strong> along the 40-tile winding life circuit.</span>
+          <span class="text-[#f5d18c] font-bold">1.</span>
+          <span><strong>Goal:</strong> Race from <strong>Tile 1 (Day 1)</strong> to <strong>Tile 40 (Peak Zen)</strong>. First to reach or pass Tile 40 wins <em>Grand Zen Master</em>!</span>
         </li>
         <li class="flex gap-2">
-          <span class="text-[#f3ce88] font-bold">2.</span>
-          <span><strong>Zen Tokens (🪷 × 2):</strong> Each player starts with 2 Zen Tokens. Spend one to <em>reroll a bad dice roll</em> or <em>block an Overthinking Loop / negative setback</em>!</span>
+          <span class="text-[#f5d18c] font-bold">2.</span>
+          <span><strong>Zen Tokens (Start 2, Max 3):</strong> Spend 1 Zen Token to <em>reroll a 1 or 2</em>, or activate a <em>Zen Shield</em> to block Overthinking Loops &amp; backward Plot Twists.</span>
         </li>
         <li class="flex gap-2">
-          <span class="text-[#f3ce88] font-bold">3.</span>
-          <span><strong>Chai &amp; Banter (☕):</strong> Sparks witty, relatable 40+ conversations and friendly debates.</span>
+          <span class="text-[#f5d18c] font-bold">3.</span>
+          <span><strong>Shortcut Bridges:</strong> Tile 4 → 11 (<em>Solo Goa Trip</em>), Tile 14 → 22 (<em>Unbothered Boundaries</em>), Tile 25 → 33 (<em>Sunday Afternoon Nap</em>).</span>
         </li>
         <li class="flex gap-2">
-          <span class="text-[#f3ce88] font-bold">4.</span>
-          <span><strong>Shortcut Bridges (🌉):</strong> Answer a quick composure/wisdom prompt to leap ahead across the board!</span>
+          <span class="text-[#f5d18c] font-bold">4.</span>
+          <span><strong>Overthinking Loops:</strong> Tile 16 → 9, Tile 29 → 20, and Tile 37 → 28 pull you back unless blocked by a Zen Shield.</span>
         </li>
         <li class="flex gap-2">
-          <span class="text-[#f3ce88] font-bold">5.</span>
-          <span><strong>Plot Twists (🎲) &amp; Overthinking Loops (🌀):</strong> Unpredictable adulting moments that nudge you forward or back unless shielded by Zen.</span>
+          <span class="text-[#f5d18c] font-bold">5.</span>
+          <span><strong>Chai &amp; Banter (☕):</strong> Share a witty 40+ prompt and gain <strong>+1 bonus step</strong> (or <strong>+1 Zen Token</strong> if below 2).</span>
         </li>
       </ul>
-      <button id="btn-rules-got-it" class="w-full mt-5 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-[#f3ce88] font-bold text-sm transition">
-        Back to the Table
+      <button id="btn-rules-got-it" class="w-full mt-5 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-[#f5d18c] font-bold text-sm transition">
+        Back to the Lounge
       </button>
     </div>
   </div>
 
   <!-- Victory Modal -->
   <div id="victory-modal" class="hidden fixed inset-0 z-50 bg-[#0b0705]/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-gradient-to-b from-[#2f2016] to-[#18100c] border-2 border-[#f3ce88] rounded-3xl max-w-md w-full p-7 text-center shadow-2xl">
+    <div class="bg-gradient-to-b from-[#2f2016] to-[#18100c] border-2 border-[#f5d18c] rounded-3xl max-w-md w-full p-7 text-center shadow-2xl">
       <div class="text-6xl mb-2">🏆</div>
-      <p class="text-xs font-bold uppercase tracking-widest text-[#f3ce88]">Title Unlocked</p>
+      <p class="text-xs font-bold uppercase tracking-widest text-[#f5d18c]">Title Unlocked</p>
       <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-        Grandmaster of Unbothered Living
+        Grand Zen Master
       </h2>
-      <p id="winner-name-line" class="text-lg font-bold text-[#f3ce88] mt-2">
+      <p id="winner-name-line" class="text-lg font-bold text-[#f5d18c] mt-2">
         Rohan • The Solo Traveler
       </p>
-      <p id="winner-stats-line" class="text-xs sm:text-sm text-stone-300 mt-3 leading-relaxed bg-white/5 p-3.5 rounded-2xl border border-white/10">
-        Reached Tile 40 with peak composure, great chai stories, and zero unnecessary stress.
-      </p>
+      <p id="winner-stats-line" class="text-xs sm:text-sm text-stone-300 mt-3 leading-relaxed bg-white/5 p-3.5 rounded-2xl border border-white/10"></p>
       <button id="btn-play-again"
-        class="w-full mt-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#f3ce88] via-[#d4a359] to-[#c88a36] hover:brightness-110 text-stone-950 font-extrabold text-base shadow-lg transition active:scale-95">
-        Play Again (Rematch) ☕
+        class="w-full mt-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#f5d18c] via-[#d4a359] to-[#c88a36] hover:brightness-110 text-stone-950 font-extrabold text-base shadow-lg transition active:scale-95">
+        Play Again ☕
       </button>
     </div>
   </div>
@@ -813,12 +821,8 @@
   <script>
     /**
      * CHAI & CROSSROADS — The 40+ Edition
-     * 40-Tile Serpentine Winding Circuit (8 columns x 5 rows)
-     * Row 0 (bottom): Tiles 1 -> 8 (left to right)
-     * Row 1: Tiles 9 -> 16 (right to left)
-     * Row 2: Tiles 17 -> 24 (left to right)
-     * Row 3: Tiles 25 -> 32 (right to left)
-     * Row 4 (top): Tiles 33 -> 40 (left to right)
+     * Explicit 40-Tile Serpentine Circuit (8 cols x 5 rows)
+     * Bottom row: 1 -> 8 | Row 2: 9 <- 16 | Row 3: 17 -> 24 | Row 4: 25 <- 32 | Top row: 33 -> 40
      */
 
     const ARCHETYPES = {
@@ -830,183 +834,154 @@
       chef: { label: 'The Weekend Chef', icon: '🍳' }
     };
 
-    // Map tile number (1..40) to grid [row, col] (row 0 = top, row 4 = bottom)
     function getTileGridRC(tileNum) {
-      const idx = tileNum - 1; // 0..39
-      const snakeRowFromBottom = Math.floor(idx / 8); // 0..4
-      const posInRow = idx % 8; // 0..7
-      const visualRow = 4 - snakeRowFromBottom;
-      const visualCol = snakeRowFromBottom % 2 === 0 ? posInRow : 7 - posInRow;
+      const idx = tileNum - 1;
+      const rowFromBottom = Math.floor(idx / 8);
+      const posInRow = idx % 8;
+      const visualRow = 4 - rowFromBottom;
+      const visualCol = rowFromBottom % 2 === 0 ? posInRow : 7 - posInRow;
       return [visualRow, visualCol];
     }
 
-    // Tile Types & Special Shortcuts
+    // Exact Tile Map matching all milestones, bridges, loops, banter & karma squares
     const TILE_TYPES = {
       1: { type: 'START', icon: '🌅', label: 'Day 1' },
       40: { type: 'GOAL', icon: '👑', label: 'Peak Zen' },
 
-      // Shortcut Bridges (Climb upward across rows)
-      4: { type: 'BRIDGE', icon: '🌉', label: 'Bridge → 13', target: 13 },
-      11: { type: 'BRIDGE', icon: '🌉', label: 'Bridge → 22', target: 22 },
-      19: { type: 'BRIDGE', icon: '🌉', label: 'Bridge → 29', target: 29 },
-      27: { type: 'BRIDGE', icon: '🌉', label: 'Bridge → 36', target: 36 },
+      // Shortcut Bridges (Gold)
+      4: { type: 'BRIDGE', icon: '🌉', label: '4 → 11', target: 11, bridgeName: 'Solo Goa Trip' },
+      14: { type: 'BRIDGE', icon: '🌉', label: '14 → 22', target: 22, bridgeName: 'Unbothered Boundaries' },
+      25: { type: 'BRIDGE', icon: '🌉', label: '25 → 33', target: 33, bridgeName: 'Sunday Afternoon Nap' },
 
-      // Overthinking Loops / Detours (Slide back unless Zen Token is spent)
-      9: { type: 'DETOUR', icon: '🌀', label: 'Loop → 5', target: 5 },
-      17: { type: 'DETOUR', icon: '🌀', label: 'Loop → 12', target: 12 },
-      25: { type: 'DETOUR', icon: '🌀', label: 'Loop → 20', target: 20 },
-      34: { type: 'DETOUR', icon: '🌀', label: 'Loop → 28', target: 28 },
-      38: { type: 'DETOUR', icon: '🌀', label: 'Loop → 31', target: 31 },
+      // Overthinking Loops (Amber/Red)
+      16: { type: 'DETOUR', icon: '🌀', label: '16 → 9', target: 9, loopName: '2 AM Overthinking Spiral' },
+      29: { type: 'DETOUR', icon: '🌀', label: '29 → 20', target: 20, loopName: 'Relative\'s "Beta Shaadi Kab?" Text' },
+      37: { type: 'DETOUR', icon: '🌀', label: '37 → 28', target: 28, loopName: 'Impulse Midnight Online Shopping' },
 
-      // Chai & Banter Conversation Tiles
+      // Milestone Tiles
+      10: { type: 'MILESTONE', icon: '📵', label: 'No Apps' },
+      20: { type: 'MILESTONE', icon: '🧘', label: 'Zero FOMO' },
+      30: { type: 'MILESTONE', icon: '🕊️', label: 'Peace > Drama' },
+
+      // Chai & Banter Tiles (Teal Cup)
       2: { type: 'BANTER', icon: '☕', label: 'Banter' },
       6: { type: 'BANTER', icon: '☕', label: 'Banter' },
-      10: { type: 'BANTER', icon: '☕', label: 'Banter' },
-      14: { type: 'BANTER', icon: '☕', label: 'Banter' },
+      12: { type: 'BANTER', icon: '☕', label: 'Banter' },
       18: { type: 'BANTER', icon: '☕', label: 'Banter' },
       23: { type: 'BANTER', icon: '☕', label: 'Banter' },
-      26: { type: 'BANTER', icon: '☕', label: 'Banter' },
-      31: { type: 'BANTER', icon: '☕', label: 'Banter' },
-      35: { type: 'BANTER', icon: '☕', label: 'Banter' },
+      27: { type: 'BANTER', icon: '☕', label: 'Banter' },
+      32: { type: 'BANTER', icon: '☕', label: 'Banter' },
+      36: { type: 'BANTER', icon: '☕', label: 'Banter' },
 
-      // Plot Twist / Karma Tiles
-      3: { type: 'KARMA', icon: '🎲', label: 'Plot Twist' },
-      7: { type: 'KARMA', icon: '🎲', label: 'Plot Twist' },
-      12: { type: 'KARMA', icon: '🎲', label: 'Plot Twist' },
-      16: { type: 'KARMA', icon: '🎲', label: 'Plot Twist' },
-      21: { type: 'KARMA', icon: '🎲', label: 'Plot Twist' },
-      24: { type: 'KARMA', icon: '🎲', label: 'Plot Twist' },
-      30: { type: 'KARMA', icon: '🎲', label: 'Plot Twist' },
-      33: { type: 'KARMA', icon: '🎲', label: 'Plot Twist' },
-      37: { type: 'KARMA', icon: '🎲', label: 'Plot Twist' },
-      39: { type: 'KARMA', icon: '🎲', label: 'Plot Twist' }
+      // Plot Twist / Karma Tiles (Rose Spark)
+      3: { type: 'KARMA', icon: '✦', label: 'Plot Twist' },
+      7: { type: 'KARMA', icon: '✦', label: 'Plot Twist' },
+      13: { type: 'KARMA', icon: '✦', label: 'Plot Twist' },
+      17: { type: 'KARMA', icon: '✦', label: 'Plot Twist' },
+      21: { type: 'KARMA', icon: '✦', label: 'Plot Twist' },
+      26: { type: 'KARMA', icon: '✦', label: 'Plot Twist' },
+      31: { type: 'KARMA', icon: '✦', label: 'Plot Twist' },
+      35: { type: 'KARMA', icon: '✦', label: 'Plot Twist' },
+      39: { type: 'KARMA', icon: '✦', label: 'Plot Twist' }
     };
 
     const NEUTRAL_LABELS = [
       'Quiet Morn', 'Good Book', 'Deep Breath', 'Rainy Eve',
       'No Alarms', 'Old Song', 'Easy Pace', 'Clear Sky',
-      'Warm Toast', 'Long Walk', 'Zero Drama', 'Calm Mind'
+      'Warm Toast', 'Long Walk', 'Calm Mind', 'Fresh Air'
     ];
 
-    /**
-     * Witty, Relatable 40+ Content Decks (Strictly Platonic & Mature)
-     */
     const BANTER_CARDS = [
       {
-        title: 'The 9 PM Curfew',
-        body: 'Debate Topic: Is declining a 9:30 PM dinner invite because you are already in comfortable pajamas a sign of wisdom or peak retirement energy?',
-        choices: ['Pure 40+ Wisdom', 'Depends on the Food']
+        title: 'The 9 PM Pajama Curfew',
+        body: 'Debate Topic: Is declining a 9:30 PM dinner invite because you are already in comfortable pajamas peak 40+ wisdom or early retirement energy?',
+        choices: ['Pure 40+ Wisdom', 'Depends on the Dessert']
       },
       {
         title: 'Overrated Adulting Rules',
-        body: 'What is one "serious adult rule" everyone in their 20s stressed about that you now joyfully ignore in your 40s?',
+        body: 'What is one "serious adult milestone" everyone stressed about in their 20s that you now joyfully ignore in your 40s?',
         choices: ['Shared My Rule!', 'Guilty as Charged']
       },
       {
         title: 'The Relative Deflection Olympics',
-        body: 'At a family wedding, a distant aunt asks: "So, when are you finally settling down?" Share your smoothest, funniest one-line comeback!',
-        choices: ['Delivered Smoothly', 'Still Practicing It']
+        body: 'At a family gathering, a distant aunt asks: "So, when are you finally settling down?" Share your smoothest, funniest one-line comeback!',
+        choices: ['Delivered Smoothly', 'Still Rehearsing It']
       },
       {
         title: 'Dream No-Agenda Sabbatical',
         body: 'If you had 3 free months with zero work emails and zero obligations, where would you stay and what would your daily routine look like?',
-        choices: ['Mountains & Books', 'Coastal Slow Life']
+        choices: ['Hills, Chai & Books', 'Coastal Slow Life']
       },
       {
         title: 'Peak Luxury After 40',
         body: 'Vote on the ultimate modern luxury in your 40s:',
-        choices: ['8 Hours Uninterrupted Sleep', 'Canceled Plans on Friday Night']
+        choices: ['8 Hours Uninterrupted Sleep', 'Canceled Friday Night Plans']
       },
       {
-        title: 'Advice to Your 25-Year-Old Self',
+        title: 'Memo to Your 25-Year-Old Self',
         body: 'If you could sit across a chai table from your 25-year-old self for 60 seconds, what is the one piece of advice you would give?',
-        choices: ['"Stop Rushing!"', '"Buy Good Mattresses!"']
+        choices: ['"Stop Rushing!"', '"Invest in Good Mattresses!"']
       },
       {
-        title: 'Unapologetic Guilty Pleasure',
-        body: 'Confess one harmless hobby, playlist, or comfort snack you enjoy completely unbothered by what anyone thinks.',
+        title: 'Unapologetic Comfort Hobby',
+        body: 'Confess one harmless hobby, 90s playlist, or comfort snack you enjoy completely unbothered by what anyone thinks.',
         choices: ['Confessed Proudly', 'Taking the Fifth']
       },
       {
-        title: 'Friend Code Check-In',
-        body: 'Give your companion across the board a genuine compliment on one quality that makes them a great friend to hang out with.',
-        choices: ['Compliment Given ☕', 'Cheers to That!']
+        title: 'Platonic Companion Salute',
+        body: 'Give your friend across the board a genuine compliment on one quality that makes them a great person to hang out with.',
+        choices: ['Salute Given ☕', 'Cheers to Good Friends!']
       }
     ];
 
     const KARMA_CARDS = [
       {
         title: 'Canceled Weekend Plans = Pure Bliss',
-        body: 'The group outing got rained out and suddenly your entire Saturday evening is free. (+3 steps)',
+        body: 'The group outing got rained out and suddenly your entire Saturday evening is free.',
+        effectType: 'MOVE',
         delta: 3
       },
       {
         title: 'Pulled a Muscle Sneezing',
-        body: 'You turned your head slightly too fast while reaching for your chai cup. Take it easy! (-2 steps)',
+        body: 'You turned your head slightly too fast while reaching for your chai cup. Take a breather!',
+        effectType: 'MOVE',
         delta: -2
       },
       {
-        title: 'Smooth Relative Deflection',
-        body: 'Someone asked "Why are you still single?" and you replied "Just lucky, I guess!" Crowd stunned. (+2 steps)',
+        title: 'Zero Meetings Friday Afternoon',
+        body: 'All afternoon calls were moved to "an email." You closed your laptop at 4 PM with fresh filter coffee.',
+        effectType: 'MOVE',
         delta: 2
-      },
-      {
-        title: 'Spontaneous Solo Trip Booked',
-        body: 'Found a great flight deal and booked a stress-free getaway without asking anyone’s permission. (+4 steps)',
-        delta: 4
       },
       {
         title: '2 AM Nostalgia Rabbit Hole',
-        body: 'Watched 90s music videos until 2:30 AM on a work night. Worth it, but sluggish today. (-2 steps)',
-        delta: -2
+        body: 'Watched 90s music videos until 2:30 AM on a work night. Worth it, though sluggish today.',
+        effectType: 'MOVE',
+        delta: -3
       },
       {
-        title: 'Zero Meetings Friday',
-        body: 'All afternoon calls were moved to "an email." You finished work at 4 PM with fresh filter coffee. (+3 steps)',
+        title: 'Morning Meditation & Quiet Balcony',
+        body: 'Started the morning phone-free with hot ginger chai. Your composure meter overflows!',
+        effectType: 'GAIN_ZEN',
+        delta: 0
+      },
+      {
+        title: 'Unexpected Second Wind',
+        body: 'A great playlist hit right on cue—take an immediate bonus roll of the dice!',
+        effectType: 'BONUS_ROLL',
+        delta: 0
+      },
+      {
+        title: 'Spontaneous Solo Getaway Deal',
+        body: 'Found a peaceful mountain homestay deal without asking anyone’s permission.',
+        effectType: 'MOVE',
         delta: 3
       },
       {
-        title: 'Replied "Let Me Check My Calendar"',
-        body: 'Your calendar was completely empty, you just needed 3 business days to mentally prepare. (+2 steps)',
-        delta: 2
-      },
-      {
-        title: 'Forgot Why You Walked Into the Room',
-        body: 'Stood in the kitchen for 45 seconds staring at the fridge before remembering. (-1 step)',
-        delta: -1
-      }
-    ];
-
-    const BRIDGE_PROMPTS = [
-      {
-        title: 'Shortcut Bridge: Unbothered Composure',
-        body: 'To cross this golden bridge, answer honestly: What is the fastest way to ruin a peaceful Sunday morning?',
-        choices: ['Loud Phone Speaker in Public', '"Quick" Work Call']
-      },
-      {
-        title: 'Shortcut Bridge: Wisdom Leap',
-        body: 'Name one thing you have completely stopped apologizing for since turning 40!',
-        choices: ['Saying "No" Without Excuses', 'Leaving Parties Early']
-      },
-      {
-        title: 'Shortcut Bridge: Chai Connoisseur',
-        body: 'Settle the eternal lounge debate to unlock the shortcut across the board:',
-        choices: ['Adrak (Ginger) Masala Chai', 'Strong South Indian Filter Kaapi']
-      }
-    ];
-
-    const DETOUR_STORIES = [
-      {
-        title: 'Overthinking Loop: The "What If" Spiral',
-        body: 'You spent 40 minutes analyzing a two-word text message ("Okay.") from three days ago!'
-      },
-      {
-        title: 'Overthinking Loop: New Hobby Hoarding',
-        body: 'You bought artisanal sourdough gear, a ukulele, and three unread books at midnight.'
-      },
-      {
-        title: 'Overthinking Loop: Checking Google Maps 6 Times',
-        body: 'You arrived at the airport 4 hours early just in case traffic existed in another dimension.'
+        title: 'Forgot Why You Walked Into the Kitchen',
+        body: 'Stood staring at the fridge for 45 seconds before remembering what you wanted.',
+        effectType: 'MOVE',
+        delta: -2
       }
     ];
 
@@ -1020,7 +995,7 @@
     };
 
     /**
-     * Synthesized Evening Lounge Wooden & Chime Audio (Web Audio API)
+     * Gentle Web Audio Synthesizer
      */
     class LoungeSound {
       constructor() {
@@ -1029,49 +1004,50 @@
       }
 
       init() {
-        if (!this.ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) this.ctx = new AC();
-        }
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume();
-        }
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        } catch (e) {}
       }
 
       play(freq, type, dur, vol = 0.11, delay = 0) {
         if (this.muted) return;
-        this.init();
-        if (!this.ctx) return;
-
-        const now = this.ctx.currentTime + delay;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.02);
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
       }
 
       diceRoll() {
-        for (let i = 0; i < 5; i++) {
-          this.play(170 + Math.random() * 180, 'triangle', 0.05, 0.08, i * 0.065);
+        for (let i = 0; i < 6; i++) {
+          this.play(180 + Math.random() * 200, 'triangle', 0.055, 0.08, i * 0.06);
         }
       }
 
       woodTap() {
-        this.play(340, 'sine', 0.065, 0.1);
+        this.play(350, 'sine', 0.065, 0.1);
       }
 
       zenChime() {
-        this.play(587.33, 'sine', 0.25, 0.12, 0);
-        this.play(880, 'sine', 0.4, 0.1, 0.09);
+        this.play(587.33, 'sine', 0.24, 0.12, 0);
+        this.play(880, 'sine', 0.38, 0.1, 0.09);
       }
 
       bridgeAscend() {
@@ -1095,7 +1071,7 @@
     const sound = new LoungeSound();
 
     /**
-     * Application State
+     * Core Game State
      */
     const state = {
       mode: 'local', // 'local' | 'host' | 'guest'
@@ -1107,13 +1083,14 @@
       },
       turn: 'p1',
       lastRoll: 1,
+      isBusy: false,
       phase: 'LOBBY', // LOBBY | WAITING_ROLL | ROLLING | ZEN_DECISION | MOVING | EVENT_MODAL | GAME_OVER
-      deckPointers: { banter: 0, karma: 0, bridge: 0, detour: 0 },
-      decks: { banter: [], karma: [], bridge: [], detour: [] }
+      deckPointers: { banter: 0, karma: 0 },
+      decks: { banter: [], karma: [] }
     };
 
     /**
-     * PeerJS Online Multiplayer Manager
+     * PeerJS Cross-City WebRTC Manager
      */
     const net = {
       peer: null,
@@ -1268,6 +1245,14 @@
         }
         case 'ROLL_DICE': {
           if (state.phase === 'WAITING_ROLL' || state.phase === 'ZEN_DECISION') {
+            if (msg.isZenReroll) {
+              const p = state.players[state.turn];
+              p.zen = Math.max(0, p.zen - 1);
+              p.zenUsed++;
+              sound.zenChime();
+              addLog(`🪷 <strong>${p.name}</strong> spent a Zen Token to reroll!`, state.turn);
+              updatePlayerCards();
+            }
             animateDiceOutcome(msg.value, msg.isZenReroll);
           }
           break;
@@ -1299,7 +1284,7 @@
     }
 
     /**
-     * Build 40-Tile Board & Golden Shortcut Bridge SVG Lines
+     * Build 40-Tile Board & Connector Lines
      */
     function buildBoard() {
       const grid = document.getElementById('circuit-grid');
@@ -1323,6 +1308,7 @@
           label = info.label;
           if (info.type === 'START') cell.classList.add('tile-start');
           else if (info.type === 'GOAL') cell.classList.add('tile-goal');
+          else if (info.type === 'MILESTONE') cell.classList.add('tile-milestone');
           else if (info.type === 'BANTER') cell.classList.add('tile-banter');
           else if (info.type === 'KARMA') cell.classList.add('tile-karma');
           else if (info.type === 'BRIDGE') cell.classList.add('tile-bridge');
@@ -1346,9 +1332,8 @@
       const svg = document.getElementById('board-svg-layer');
       svg.innerHTML = '';
 
-      // Draw subtle golden arcs for the 4 Shortcut Bridges
       Object.entries(TILE_TYPES).forEach(([fromStr, info]) => {
-        if (info.type !== 'BRIDGE') return;
+        if (info.type !== 'BRIDGE' && info.type !== 'DETOUR') return;
         const fromTile = Number(fromStr);
         const toTile = info.target;
 
@@ -1360,15 +1345,16 @@
         const x2 = ((c2 + 0.5) / 8) * 800;
         const y2 = ((r2 + 0.5) / 5) * 500;
 
+        const isBridge = info.type === 'BRIDGE';
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        const midX = (x1 + x2) / 2 + 24;
+        const midX = (x1 + x2) / 2 + (isBridge ? 22 : -22);
         const midY = (y1 + y2) / 2;
         path.setAttribute('d', `M ${x1} ${y1} Q ${midX} ${midY} ${x2} ${y2}`);
         path.setAttribute('fill', 'none');
-        path.setAttribute('stroke', '#14b8a6');
-        path.setAttribute('stroke-width', '4');
-        path.setAttribute('stroke-dasharray', '7 5');
-        path.setAttribute('opacity', '0.65');
+        path.setAttribute('stroke', isBridge ? '#eab308' : '#f97316');
+        path.setAttribute('stroke-width', '3.5');
+        path.setAttribute('stroke-dasharray', isBridge ? '7 4' : '4 5');
+        path.setAttribute('opacity', isBridge ? '0.68' : '0.45');
         svg.appendChild(path);
       });
     }
@@ -1425,16 +1411,15 @@
 
         tileBadge.textContent = `Tile ${p.pos}/40`;
 
-        // Render Zen Tokens
         zenBox.innerHTML = '';
-        for (let i = 0; i < 2; i++) {
+        for (let i = 0; i < 3; i++) {
           const span = document.createElement('span');
           if (i < p.zen) {
             span.className = 'px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/45 text-[10px] font-bold text-amber-200';
             span.textContent = '🪷 Zen';
           } else {
-            span.className = 'px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-medium text-stone-500 line-through';
-            span.textContent = 'Used';
+            span.className = 'px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-medium text-stone-500';
+            span.textContent = '•';
           }
           zenBox.appendChild(span);
         }
@@ -1442,7 +1427,7 @@
         const isActive = state.turn === key && state.phase !== 'GAME_OVER';
         if (isActive) {
           card.className = `rounded-2xl bg-[#221711]/95 backdrop-blur border-2 ${
-            key === 'p1' ? 'border-[#c85a32]' : 'border-[#349ea2]'
+            key === 'p1' ? 'border-[#c85a32]' : 'border-[#36a3a7]'
           } p-2.5 transition-all shadow-lg`;
           turnTag.classList.remove('hidden');
         } else {
@@ -1453,16 +1438,22 @@
 
       const activePlayer = state.players[state.turn];
       document.getElementById('active-dot').className = `w-3 h-3 rounded-full ${
-        state.turn === 'p1' ? 'bg-[#c85a32]' : 'bg-[#349ea2]'
+        state.turn === 'p1' ? 'bg-[#c85a32]' : 'bg-[#36a3a7]'
       }`;
       const suffix = state.mode === 'local' ? '' : canActLocally() ? ' (You)' : ' (Remote)';
       document.getElementById('status-headline').textContent = `${activePlayer.name}'s Turn${suffix}`;
+      document.getElementById('last-roll-badge').textContent = `Dice: ${state.lastRoll}`;
 
+      const readyToRoll = state.phase === 'WAITING_ROLL' && canActLocally() && !state.isBusy;
       const diceScene = document.getElementById('dice-scene');
-      if (state.phase === 'WAITING_ROLL' && canActLocally()) {
+      const rollBtn = document.getElementById('btn-roll-dice');
+
+      if (readyToRoll) {
         diceScene.classList.add('dice-ready-glow');
+        rollBtn.disabled = false;
       } else {
         diceScene.classList.remove('dice-ready-glow');
+        rollBtn.disabled = true;
       }
     }
 
@@ -1477,7 +1468,7 @@
         tone === 'p1'
           ? 'bg-[#c85a32]/15 border-[#c85a32]/40 text-orange-100'
           : tone === 'p2'
-          ? 'bg-[#349ea2]/15 border-[#349ea2]/40 text-teal-100'
+          ? 'bg-[#36a3a7]/15 border-[#36a3a7]/40 text-teal-100'
           : 'bg-amber-500/10 border-amber-500/25 text-amber-100';
       div.className = `p-2.5 rounded-xl border ${cls} leading-snug`;
       div.innerHTML = html;
@@ -1485,10 +1476,10 @@
     }
 
     /**
-     * Dice Roll & Strategic Zen Reroll Flow
+     * Bug-Free 3D Dice Roll & Zen Reroll Flow
      */
-    function handleDiceClick() {
-      if (state.phase !== 'WAITING_ROLL') return;
+    function handleDiceRollTrigger() {
+      if (state.isBusy || state.phase !== 'WAITING_ROLL') return;
       if (!canActLocally()) {
         setStatusDetail(`Waiting for ${state.players[state.turn].name} to roll...`);
         return;
@@ -1502,42 +1493,55 @@
     }
 
     function animateDiceOutcome(value, isZenReroll) {
+      state.isBusy = true;
       state.phase = 'ROLLING';
       hideZenRerollBar();
       updatePlayerCards();
       setStatusDetail(isZenReroll ? 'Rerolling with Zen composure...' : 'Rolling the brass dice...');
       sound.diceRoll();
 
-      const cube = document.getElementById('dice-cube');
-      cube.classList.add('rolling');
+      const tumbleWrap = document.getElementById('diceTumbleWrap');
+      const cube = document.getElementById('diceCube');
+
+      // Restart CSS tumble animation cleanly
+      tumbleWrap.classList.remove('tumbling');
+      void tumbleWrap.offsetWidth;
+      tumbleWrap.classList.add('tumbling');
 
       setTimeout(() => {
-        cube.classList.remove('rolling');
-        cube.style.transform = DICE_ROTATIONS[value];
-        state.lastRoll = value;
+        try {
+          tumbleWrap.classList.remove('tumbling');
+          cube.style.transform = DICE_ROTATIONS[value] || DICE_ROTATIONS[1];
+          state.lastRoll = value;
+          state.isBusy = false;
 
-        const p = state.players[state.turn];
-        const nextTile = Math.min(40, p.pos + value);
-        const landingInfo = TILE_TYPES[nextTile];
-        const landsOnDetour = landingInfo && landingInfo.type === 'DETOUR';
+          const p = state.players[state.turn];
+          const nextTile = Math.min(40, p.pos + value);
+          const landingInfo = TILE_TYPES[nextTile];
+          const landsOnDetour = landingInfo && landingInfo.type === 'DETOUR';
 
-        // Offer Zen Reroll if player has Zen tokens, hasn't just rerolled, and isn't already winning on this roll
-        if (!isZenReroll && p.zen > 0 && nextTile < 40 && (value <= 2 || landsOnDetour)) {
-          state.phase = 'ZEN_DECISION';
-          updatePlayerCards();
-          if (canActLocally()) {
-            const warningText = landsOnDetour
-              ? `Rolled ${value} (lands on an Overthinking Loop at Tile ${nextTile}!). Spend 1 Zen Token to reroll?`
-              : `Rolled a ${value}. Spend 1 of your ${p.zen} Zen Tokens to reroll?`;
-            setStatusDetail(warningText);
-            document.getElementById('zen-reroll-bar').classList.remove('hidden');
+          // Allow Zen Reroll if player rolled a 1 or 2 (or lands directly on an Overthinking Loop)
+          if (!isZenReroll && p.zen > 0 && nextTile < 40 && (value <= 2 || landsOnDetour)) {
+            state.phase = 'ZEN_DECISION';
+            updatePlayerCards();
+            if (canActLocally()) {
+              const promptMsg = landsOnDetour
+                ? `Rolled ${value} (lands on an Overthinking Loop at Tile ${nextTile}!). Spend 1 Zen Token to reroll?`
+                : `Rolled a ${value}! Spend 1 Zen Token to reroll, or Keep Roll?`;
+              setStatusDetail(promptMsg);
+              document.getElementById('zen-reroll-bar').classList.remove('hidden');
+            } else {
+              setStatusDetail(`${p.name} rolled ${value} and is deciding whether to use a Zen Token...`);
+            }
           } else {
-            setStatusDetail(`${p.name} rolled ${value} and is deciding whether to use a Zen Token...`);
+            advancePlayerSteps(state.turn, value);
           }
-        } else {
-          advancePlayerSteps(state.turn, value);
+        } catch (err) {
+          state.isBusy = false;
+          state.phase = 'WAITING_ROLL';
+          updatePlayerCards();
         }
-      }, 460);
+      }, 540);
     }
 
     function hideZenRerollBar() {
@@ -1545,14 +1549,14 @@
     }
 
     function spendZenForReroll() {
-      if (state.phase !== 'ZEN_DECISION' || !canActLocally()) return;
+      if (state.isBusy || state.phase !== 'ZEN_DECISION' || !canActLocally()) return;
       const p = state.players[state.turn];
       if (p.zen <= 0) return;
 
       p.zen--;
       p.zenUsed++;
       sound.zenChime();
-      addLog(`🪷 <strong>${p.name}</strong> spent a Zen Token to reroll a ${state.lastRoll}!`, state.turn);
+      addLog(`🪷 <strong>${p.name}</strong> spent 1 Zen Token to reroll a ${state.lastRoll}!`, state.turn);
 
       const newRoll = Math.floor(Math.random() * 6) + 1;
       if (state.mode !== 'local') {
@@ -1562,7 +1566,7 @@
     }
 
     function confirmCurrentRoll() {
-      if (state.phase !== 'ZEN_DECISION' || !canActLocally()) return;
+      if (state.isBusy || state.phase !== 'ZEN_DECISION' || !canActLocally()) return;
       hideZenRerollBar();
       if (state.mode !== 'local') {
         net.send({ type: 'CONFIRM_ROLL' });
@@ -1571,50 +1575,70 @@
     }
 
     async function advancePlayerSteps(playerKey, steps) {
+      state.isBusy = true;
       state.phase = 'MOVING';
       updatePlayerCards();
 
-      const p = state.players[playerKey];
-      const startTile = p.pos;
-      const targetTile = Math.min(40, startTile + steps);
+      try {
+        const p = state.players[playerKey];
+        const startTile = p.pos;
+        const targetTile = Math.min(40, startTile + steps);
 
-      setStatusDetail(`${p.name} rolled ${steps} → moving to Tile ${targetTile}...`);
+        setStatusDetail(`${p.name} rolled ${steps} → stepping to Tile ${targetTile}...`);
 
-      for (let t = startTile + 1; t <= targetTile; t++) {
-        p.pos = t;
-        sound.woodTap();
-        renderPieces();
-        await sleep(210);
-      }
+        for (let t = startTile + 1; t <= targetTile; t++) {
+          p.pos = t;
+          sound.woodTap();
+          renderPieces();
+          await sleep(200);
+        }
 
-      if (p.pos === 40) {
-        triggerVictory(playerKey);
-        return;
-      }
+        state.isBusy = false;
 
-      const tileMeta = TILE_TYPES[p.pos];
-      if (!tileMeta) {
-        addLog(`<strong>${p.name}</strong> strolled calmly to Tile ${p.pos}.`, playerKey);
-        endTurn();
-        return;
-      }
+        if (p.pos >= 40) {
+          p.pos = 40;
+          renderPieces();
+          triggerVictory(playerKey);
+          return;
+        }
 
-      if (tileMeta.type === 'BANTER') {
-        p.banterCount++;
-        openEventModal('BANTER', playerKey);
-      } else if (tileMeta.type === 'KARMA') {
-        openEventModal('KARMA', playerKey);
-      } else if (tileMeta.type === 'BRIDGE') {
-        openEventModal('BRIDGE', playerKey, tileMeta.target);
-      } else if (tileMeta.type === 'DETOUR') {
-        openEventModal('DETOUR', playerKey, tileMeta.target);
-      } else {
+        const tileMeta = TILE_TYPES[p.pos];
+        if (!tileMeta) {
+          addLog(`<strong>${p.name}</strong> strolled calmly to Tile ${p.pos}.`, playerKey);
+          endTurn();
+          return;
+        }
+
+        if (tileMeta.type === 'MILESTONE') {
+          const milestoneNames = {
+            10: 'Deleted Dating Apps',
+            20: 'Zero FOMO Zone',
+            30: 'Peace > Drama'
+          };
+          const mName = milestoneNames[p.pos] || tileMeta.label;
+          sound.zenChime();
+          addLog(`🏅 <strong>${p.name}</strong> reached Milestone Tile ${p.pos}: <em>${mName}</em>!`, playerKey);
+          endTurn();
+        } else if (tileMeta.type === 'BANTER') {
+          p.banterCount++;
+          openEventModal('BANTER', playerKey);
+        } else if (tileMeta.type === 'KARMA') {
+          openEventModal('KARMA', playerKey);
+        } else if (tileMeta.type === 'BRIDGE') {
+          openEventModal('BRIDGE', playerKey, tileMeta);
+        } else if (tileMeta.type === 'DETOUR') {
+          openEventModal('DETOUR', playerKey, tileMeta);
+        } else {
+          endTurn();
+        }
+      } catch (err) {
+        state.isBusy = false;
         endTurn();
       }
     }
 
     /**
-     * Event Card Modals (Chai & Banter, Plot Twist, Shortcut Bridge, Overthinking Loop)
+     * Event Modals: Chai & Banter, Plot Twist, Shortcut Bridge, Overthinking Loop
      */
     function drawFromDeck(deckName) {
       const list = state.decks[deckName];
@@ -1623,8 +1647,10 @@
       return list[idx];
     }
 
-    function openEventModal(kind, playerKey, targetTile = null) {
+    function openEventModal(kind, playerKey, tileMeta = null) {
       state.phase = 'EVENT_MODAL';
+      updatePlayerCards();
+
       const p = state.players[playerKey];
       const isActorLocal = state.mode === 'local' || playerKey === state.myRole;
 
@@ -1641,6 +1667,7 @@
       feedback.classList.add('hidden');
       delete doneBtn.dataset.remote;
 
+      let grantBonusRoll = false;
       let postAction = async () => {};
 
       if (kind === 'BANTER') {
@@ -1654,7 +1681,7 @@
         card.choices.forEach((choiceLabel, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'w-full text-left px-4 py-2.5 rounded-xl bg-white/5 hover:bg-amber-400/20 border border-amber-500/30 text-xs sm:text-sm text-amber-100 font-semibold transition';
+          btn.className = 'w-full text-left px-4 py-2.5 rounded-xl bg-white/5 hover:bg-teal-400/20 border border-teal-400/35 text-xs sm:text-sm text-teal-100 font-semibold transition';
           btn.textContent = `💬 ${choiceLabel}`;
           btn.onclick = () => {
             const isRemote = btn.dataset.remote === '1';
@@ -1663,26 +1690,51 @@
               net.send({ type: 'MODAL_CHOICE', idx });
             }
             feedback.classList.remove('hidden');
-            feedback.textContent = `${p.name} voted: "${choiceLabel}" — great lounge banter!`;
+            feedback.textContent = `${p.name} chimed in: "${choiceLabel}"!`;
           };
           area.appendChild(btn);
         });
 
+        // Reward: +1 Zen Token if below 2, otherwise +1 bonus step
+        postAction = async () => {
+          if (p.zen < 2) {
+            p.zen++;
+            sound.zenChime();
+            renderPieces();
+            addLog(`☕🪷 <strong>${p.name}</strong> gained +1 Zen Token from Chai &amp; Banter!`, playerKey);
+          } else if (p.pos < 40) {
+            p.pos = Math.min(40, p.pos + 1);
+            sound.woodTap();
+            renderPieces();
+            addLog(`☕✨ <strong>${p.name}</strong> gained +1 bonus step to Tile ${p.pos}!`, playerKey);
+            await sleep(220);
+          }
+        };
+
         doneBtn.textContent = isActorLocal ? 'Cheers & Continue ☕' : `Waiting for ${p.name}...`;
-        addLog(`☕ <strong>${p.name}</strong> drew Chai &amp; Banter: <em>"${card.title}"</em>`, playerKey);
+        addLog(`☕ <strong>${p.name}</strong> landed on Chai &amp; Banter: <em>"${card.title}"</em>`, playerKey);
       } else if (kind === 'KARMA') {
         const card = drawFromDeck('karma');
-        badge.textContent = '🎲 Plot Twist / Karma';
-        icon.textContent = card.delta > 0 ? '✨' : '😅';
+        badge.textContent = '✦ Plot Twist / Karma';
+        icon.textContent = card.effectType === 'MOVE' && card.delta < 0 ? '😅' : '✦';
         title.textContent = card.title;
-        body.textContent = card.body;
 
-        if (card.delta < 0 && p.zen > 0) {
+        let effectNote = '';
+        if (card.effectType === 'MOVE') {
+          effectNote = card.delta > 0 ? ` (+${card.delta} steps forward)` : ` (${card.delta} steps backward)`;
+        } else if (card.effectType === 'GAIN_ZEN') {
+          effectNote = ' (+1 Zen Token, up to max 3)';
+        } else if (card.effectType === 'BONUS_ROLL') {
+          effectNote = ' (+1 Bonus Roll)';
+        }
+        body.textContent = card.body + effectNote;
+
+        let shielded = false;
+        if (card.effectType === 'MOVE' && card.delta < 0 && p.zen > 0) {
           const shieldBtn = document.createElement('button');
           shieldBtn.type = 'button';
           shieldBtn.className = 'w-full px-4 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-xs sm:text-sm text-amber-200 font-bold transition';
-          shieldBtn.textContent = `🪷 Spend 1 Zen Token to Stay Unbothered (Block ${card.delta} steps)`;
-          let shielded = false;
+          shieldBtn.textContent = `🪷 Activate Zen Shield (Spend 1 Zen to Block ${card.delta} Steps)`;
           shieldBtn.onclick = () => {
             const isRemote = shieldBtn.dataset.remote === '1';
             if (shielded || (!isActorLocal && !isRemote)) return;
@@ -1693,101 +1745,93 @@
             p.zen--;
             p.zenUsed++;
             sound.zenChime();
+            renderPieces();
             feedback.classList.remove('hidden');
-            feedback.textContent = `🪷 Zen activated! ${p.name} stays right at Tile ${p.pos}.`;
-            postAction = async () => {};
+            feedback.textContent = `🪷 Zen Shield active! ${p.name} stays put at Tile ${p.pos}.`;
           };
           area.appendChild(shieldBtn);
         }
 
         postAction = async () => {
-          const target = Math.max(1, Math.min(40, p.pos + card.delta));
-          if (target !== p.pos) {
-            const dir = target > p.pos ? 1 : -1;
-            while (p.pos !== target) {
-              p.pos += dir;
-              sound.woodTap();
-              renderPieces();
-              await sleep(200);
+          if (card.effectType === 'MOVE') {
+            if (!shielded) {
+              const target = Math.max(1, Math.min(40, p.pos + card.delta));
+              const dir = target > p.pos ? 1 : -1;
+              while (p.pos !== target) {
+                p.pos += dir;
+                sound.woodTap();
+                renderPieces();
+                await sleep(190);
+              }
             }
+          } else if (card.effectType === 'GAIN_ZEN') {
+            if (p.zen < 3) {
+              p.zen++;
+              sound.zenChime();
+              renderPieces();
+            }
+          } else if (card.effectType === 'BONUS_ROLL') {
+            grantBonusRoll = true;
           }
         };
 
         doneBtn.textContent = isActorLocal ? 'Accept Plot Twist' : `Waiting for ${p.name}...`;
-        addLog(`🎲 <strong>${p.name}</strong> hit Plot Twist: <em>${card.title}</em>`, playerKey);
+        addLog(`✦ <strong>${p.name}</strong> drew Plot Twist: <em>${card.title}</em>`, playerKey);
       } else if (kind === 'BRIDGE') {
-        const card = drawFromDeck('bridge');
-        badge.textContent = `🌉 Shortcut Bridge (Tile ${p.pos} → ${targetTile})`;
+        badge.textContent = `🌉 Shortcut Bridge (${tileMeta.bridgeName})`;
         icon.textContent = '🌉';
-        title.textContent = card.title;
-        body.textContent = card.body;
+        title.textContent = tileMeta.bridgeName;
+        body.textContent = `Smooth 40+ decision-making! Cross this golden Shortcut Bridge from Tile ${p.pos} straight to Tile ${tileMeta.target}.`;
         sound.bridgeAscend();
 
-        card.choices.forEach((choiceLabel, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'w-full text-left px-4 py-2.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-xs sm:text-sm text-teal-100 font-semibold transition';
-          btn.textContent = `✨ ${choiceLabel}`;
-          btn.onclick = () => {
-            const isRemote = btn.dataset.remote === '1';
-            if (!isActorLocal && !isRemote) return;
-            if (isActorLocal && !isRemote && state.mode !== 'local') {
-              net.send({ type: 'MODAL_CHOICE', idx });
-            }
-            feedback.classList.remove('hidden');
-            feedback.textContent = `Bridge unlocked! Crossing straight to Tile ${targetTile}.`;
-          };
-          area.appendChild(btn);
-        });
-
         postAction = async () => {
-          p.pos = targetTile;
+          p.pos = tileMeta.target;
           sound.bridgeAscend();
           renderPieces();
-          await sleep(300);
+          await sleep(280);
         };
 
-        doneBtn.textContent = isActorLocal ? `Cross Bridge to Tile ${targetTile} 🚀` : `Waiting for ${p.name}...`;
-        addLog(`🌉 <strong>${p.name}</strong> crossed a Shortcut Bridge to Tile ${targetTile}!`, playerKey);
+        doneBtn.textContent = isActorLocal ? `Cross to Tile ${tileMeta.target} 🚀` : `Waiting for ${p.name}...`;
+        addLog(`🌉 <strong>${p.name}</strong> crossed Shortcut Bridge <em>"${tileMeta.bridgeName}"</em> to Tile ${tileMeta.target}!`, playerKey);
       } else if (kind === 'DETOUR') {
-        const card = drawFromDeck('detour');
-        badge.textContent = `🌀 Overthinking Loop (Slides to Tile ${targetTile})`;
+        badge.textContent = `🌀 Overthinking Loop (${tileMeta.loopName})`;
         icon.textContent = '🌀';
-        title.textContent = card.title;
-        body.textContent = `${card.body} Without a Zen Token, you slide back to Tile ${targetTile}.`;
+        title.textContent = tileMeta.loopName;
+        body.textContent = `Caught in a classic overthinking loop! Unless you activate a Zen Shield, you slide back from Tile ${p.pos} to Tile ${tileMeta.target}.`;
         sound.detourSlide();
 
-        let blocked = false;
+        let shielded = false;
         if (p.zen > 0) {
           const shieldBtn = document.createElement('button');
           shieldBtn.type = 'button';
           shieldBtn.className = 'w-full px-4 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-xs sm:text-sm text-amber-200 font-bold transition';
-          shieldBtn.textContent = `🪷 Spend 1 Zen Token to Exit the Loop (Stay at Tile ${p.pos})`;
+          shieldBtn.textContent = `🪷 Activate Zen Shield (Spend 1 Zen to Stay at Tile ${p.pos})`;
           shieldBtn.onclick = () => {
             const isRemote = shieldBtn.dataset.remote === '1';
-            if (blocked || (!isActorLocal && !isRemote)) return;
+            if (shielded || (!isActorLocal && !isRemote)) return;
             if (isActorLocal && !isRemote && state.mode !== 'local') {
               net.send({ type: 'MODAL_CHOICE', idx: 0 });
             }
-            blocked = true;
+            shielded = true;
             p.zen--;
             p.zenUsed++;
             sound.zenChime();
+            renderPieces();
             feedback.classList.remove('hidden');
-            feedback.textContent = `🪷 Deep breath taken! Loop avoided — staying at Tile ${p.pos}.`;
+            feedback.textContent = `🪷 Zen Shield active! Loop bypassed — staying at Tile ${p.pos}.`;
           };
           area.appendChild(shieldBtn);
         }
 
         postAction = async () => {
-          if (!blocked) {
-            p.pos = targetTile;
+          if (!shielded) {
+            p.pos = tileMeta.target;
             sound.detourSlide();
             renderPieces();
-            addLog(`🌀 <strong>${p.name}</strong> got caught in an Overthinking Loop back to Tile ${targetTile}.`, playerKey);
-            await sleep(280);
+            addLog(`🌀 <strong>${p.name}</strong> slid down <em>"${tileMeta.loopName}"</em> back to Tile ${tileMeta.target}.`, playerKey);
+            await sleep(260);
           } else {
-            addLog(`🪷 <strong>${p.name}</strong> used a Zen Token to bypass the Overthinking Loop!`, playerKey);
+            addLog(`🪷 <strong>${p.name}</strong> used a Zen Shield to block <em>"${tileMeta.loopName}"</em>!`, playerKey);
           }
         };
 
@@ -1802,10 +1846,22 @@
         }
 
         modal.classList.add('hidden');
+        state.isBusy = true;
         await postAction();
+        state.isBusy = false;
 
         if (p.pos >= 40) {
+          p.pos = 40;
+          renderPieces();
           triggerVictory(playerKey);
+        } else if (grantBonusRoll) {
+          state.phase = 'WAITING_ROLL';
+          updatePlayerCards();
+          setStatusDetail(
+            canActLocally()
+              ? 'Bonus roll earned! Click the dice or Roll Dice.'
+              : `${p.name} earned a bonus roll!`
+          );
         } else {
           endTurn();
         }
@@ -1815,17 +1871,19 @@
     }
 
     function endTurn() {
+      state.isBusy = false;
       state.turn = state.turn === 'p1' ? 'p2' : 'p1';
       state.phase = 'WAITING_ROLL';
       renderPieces();
       setStatusDetail(
         canActLocally()
-          ? 'Your turn! Roll the brass dice.'
+          ? 'Your turn! Click the 3D dice or Roll Dice.'
           : `Waiting for ${state.players[state.turn].name} to roll...`
       );
     }
 
     function triggerVictory(winnerKey) {
+      state.isBusy = false;
       state.phase = 'GAME_OVER';
       renderPieces();
       sound.victory();
@@ -1835,9 +1893,9 @@
 
       document.getElementById('winner-name-line').textContent = `${arch.icon} ${winner.name} • ${arch.label}`;
       document.getElementById('winner-stats-line').innerHTML = `
-        Arrived at <strong>Tile 40 (Peak Peace of Mind)</strong>!<br/>
-        <span class="inline-block mt-2 text-[#f3ce88] font-semibold">
-          Chai &amp; Banter Moments: ${winner.banterCount} • Zen Tokens Remaining: ${winner.zen}/2
+        Reached <strong>Tile 40 (Peak Zen)</strong> first!<br/>
+        <span class="inline-block mt-2 text-[#f5d18c] font-semibold">
+          Chai &amp; Banter Prompts: ${winner.banterCount} • Zen Tokens Left: ${winner.zen}/3
         </span>
       `;
       document.getElementById('victory-modal').classList.remove('hidden');
@@ -1849,15 +1907,13 @@
     }
 
     /**
-     * Match Initialization & Lobby Controls
+     * Match Initialization & Lobby Switchers
      */
     function prepareShuffledDecks() {
       const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
       state.decks = {
         banter: shuffle(BANTER_CARDS),
-        karma: shuffle(KARMA_CARDS),
-        bridge: shuffle(BRIDGE_PROMPTS),
-        detour: shuffle(DETOUR_STORIES)
+        karma: shuffle(KARMA_CARDS)
       };
     }
 
@@ -1884,9 +1940,10 @@
         state.players[k].zenUsed = 0;
       });
 
-      state.deckPointers = { banter: 0, karma: 0, bridge: 0, detour: 0 };
+      state.deckPointers = { banter: 0, karma: 0 };
       state.turn = 'p1';
       state.lastRoll = 1;
+      state.isBusy = false;
       state.phase = 'WAITING_ROLL';
 
       const a1 = ARCHETYPES[state.players.p1.persona] || ARCHETYPES.traveler;
@@ -1906,7 +1963,8 @@
         state.mode === 'local' ? 'Pass & Play' : `Online • ${state.roomCode}`;
       updateRoomPill(state.mode !== 'local');
 
-      document.getElementById('dice-cube').style.transform = DICE_ROTATIONS[1];
+      document.getElementById('diceTumbleWrap').classList.remove('tumbling');
+      document.getElementById('diceCube').style.transform = DICE_ROTATIONS[1];
       document.getElementById('lobby-modal').classList.add('hidden');
       document.getElementById('victory-modal').classList.add('hidden');
       document.getElementById('evening-log').innerHTML = '';
@@ -1919,7 +1977,7 @@
       renderPieces();
       setStatusDetail(
         canActLocally()
-          ? 'Your turn! Roll the brass dice to start.'
+          ? 'Your turn! Click the 3D dice or Roll Dice.'
           : `Waiting for ${state.players.p1.name} to roll first...`
       );
     }
@@ -1934,7 +1992,7 @@
         const b = document.getElementById(ids.btn);
         const p = document.getElementById(ids.panel);
         if (k === tab) {
-          b.className = 'py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#f3ce88] to-[#d4a359] text-stone-950 shadow transition';
+          b.className = 'py-2 px-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#f5d18c] to-[#d4a359] text-stone-950 shadow transition';
           p.classList.remove('hidden');
         } else {
           b.className = 'py-2 px-2 rounded-xl text-xs font-bold text-stone-300 hover:text-white transition';
@@ -1958,7 +2016,7 @@
       }
     }
 
-    // Warm Gold & Terracotta Confetti
+    // Celebratory Lounge Confetti
     let confettiAnim = null;
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas');
@@ -1966,7 +2024,7 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
-      const colors = ['#f3ce88', '#c85a32', '#349ea2', '#fde68a', '#ffffff'];
+      const colors = ['#f5d18c', '#c85a32', '#36a3a7', '#fde68a', '#ffffff'];
       const particles = Array.from({ length: 95 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height - canvas.height,
@@ -2049,13 +2107,23 @@
         net.joinRoom(name, persona, code);
       });
 
-      document.getElementById('btn-roll-dice').addEventListener('click', handleDiceClick);
+      // Both the 3D dice cube and the Roll Dice button trigger rolls
+      document.getElementById('btn-roll-dice').addEventListener('click', handleDiceRollTrigger);
+      document.getElementById('diceClickTarget').addEventListener('click', handleDiceRollTrigger);
+      document.getElementById('diceClickTarget').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleDiceRollTrigger();
+        }
+      });
+
       document.getElementById('btn-spend-zen-reroll').addEventListener('click', spendZenForReroll);
       document.getElementById('btn-keep-roll').addEventListener('click', confirmCurrentRoll);
 
       document.getElementById('btn-new-session').addEventListener('click', () => {
         stopConfetti();
         net.destroy();
+        state.isBusy = false;
         state.phase = 'LOBBY';
         document.getElementById('host-code-card').classList.add('hidden');
         document.getElementById('lobby-modal').classList.remove('hidden');
